@@ -71,17 +71,32 @@
   # Programs & System Packages
   programs.firefox.enable = true;
 
-  environment.systemPackages = with pkgs; [
-    tree
-    rustc
-    cargo
-    wget
-    google-chrome
-    brave
-    qbittorrent
-    gnomeExtensions.appindicator
-    btop
-  ];
+  environment.systemPackages =
+    let
+      typstEnv = pkgs.typst.withPackages (
+        ps: with ps; [
+          cetz
+          polylux
+        ]
+      );
+    in
+    with pkgs;
+    [
+      tree
+      rustc
+      cargo
+      wget
+      google-chrome
+      brave
+      qbittorrent
+      gnomeExtensions.appindicator
+      btop
+      typstEnv
+      tinymist
+      zathura
+      libreoffice-fresh
+    ];
+
   # qt = {
   #   # NOTE: for gnome only
   #   enable = true;
