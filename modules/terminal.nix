@@ -19,6 +19,8 @@ let
     config.font = wezterm.font_with_fallback({
       "JetBrainsMono Nerd Font",
       "Fira Code",
+   'JetBrains Mono', -- Your primary font
+  'Symbols Nerd Font Mono', -- Fallback for missing icons
     })
 
     -- Theme (neapsix / Rosé Pine)
@@ -73,6 +75,7 @@ in
   users.users.sadat.shell = pkgs.fish;
   environment.systemPackages = with pkgs; [
     btop
+    bottom
     eza
     fzf
     git

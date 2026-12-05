@@ -92,6 +92,7 @@
       gnomeExtensions.appindicator
       btop
       typstEnv
+      tree-sitter # for nvim cli
       tinymist
       zathura
       libreoffice-fresh
