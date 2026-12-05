@@ -22,9 +22,6 @@
     memoryPercent = 50;
   };
 
-  # Shims /bin and /usr/bin for third-party scripts with hardcoded shebangs
-  services.envfs.enable = true;
-
   # Consolidated system fonts
   # Fonts used in your custom wezterm.lua
 
@@ -50,5 +47,39 @@
       "JetBrainsMono Nerd Font"
       "Symbols Nerd Font Mono"
     ];
+  };
+  # Btrfs & SSD tuning (merges onto mounts in hardware-configuration.nix):
+  # - compress=zstd: compresses new writes only (existing data stays untouched)
+  # - noatime: skips access-time updates to cut Btrfs CoW & NVMe write wear
+  # - autoScrub on "/": covers /, /home, and /nix (same Btrfs partition)
+  # - Verify after reboot: findmnt -no TARGET,OPTIONS / /home /nix
+  fileSystems = {
+    "/".options = [
+      "compress=zstd"
+      "noatime"
+    ];
+    "/home".options = [
+      "compress=zstd"
+      "noatime"
+    ];
+    "/nix".options = [
+      "compress=zstd"
+      "noatime"
+    ];
+  };
+
+  services = {
+
+    #Shims /bin and /usr/bin for third-party scripts with hardcoded shebangs
+
+    envfs.enable = true;
+
+    btrfs.autoScrub = {
+      enable = true;
+      interval = "monthly";
+      fileSystems = [ "/" ];
+    };
+
+    fstrim.enable = true;
   };
 }
