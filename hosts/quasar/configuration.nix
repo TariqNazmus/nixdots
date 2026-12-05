@@ -10,7 +10,7 @@
   # boot.loader.efi.canTouchEfiVariables = true;
 
   # Networking
-  networking.hostName = "nixos";
+  networking.hostName = "quasar";
   networking.networkmanager.enable = true;
 
   # Timezone & Locale
