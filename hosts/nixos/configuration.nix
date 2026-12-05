@@ -61,13 +61,6 @@
     packages = with pkgs; [ ];
   };
 
-  # Nix & Unfree Settings
-  nixpkgs.config.allowUnfree = true;
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-
   # Programs & System Packages
   programs.firefox.enable = true;
 

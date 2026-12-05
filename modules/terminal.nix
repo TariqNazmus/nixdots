@@ -3,41 +3,41 @@
 
 let
   weztermConfig = pkgs.writeText "wezterm.lua" ''
-    local wezterm = require("wezterm")
-    local config = wezterm.config_builder()
+      local wezterm = require("wezterm")
+      local config = wezterm.config_builder()
 
-    -- Fix GNOME + NVIDIA window sizing, moving, and fullscreen bugs
-    config.enable_wayland = false
-    config.window_decorations = "TITLE | RESIZE"
+      -- Fix GNOME + NVIDIA window sizing, moving, and fullscreen bugs
+      config.enable_wayland = false
+      config.window_decorations = "TITLE | RESIZE"
 
-    -- Automatically start Zellij with Fish as its shell
-    config.default_prog = { "zellij", "options", "--default-shell", "fish" }
+      -- Automatically start Zellij with Fish as its shell
+      config.default_prog = { "zellij", "options", "--default-shell", "fish" }
 
-    -- Font & UI settings
-    config.font_size = 13.5
-    config.enable_tab_bar = false
-    config.font = wezterm.font_with_fallback({
-      "JetBrainsMono Nerd Font",
-      "Fira Code",
-   'JetBrains Mono', -- Your primary font
-  'Symbols Nerd Font Mono', -- Fallback for missing icons
-    })
+      -- Font & UI settings
+      config.font_size = 13.5
+      config.enable_tab_bar = false
+      config.font = wezterm.font_with_fallback({
+        "JetBrainsMono Nerd Font",
+        "Fira Code",
+     'JetBrains Mono', -- Your primary font
+    'Symbols Nerd Font Mono', -- Fallback for missing icons
+      })
 
-    -- Theme (neapsix / Rosé Pine)
-    local theme = wezterm.plugin.require("https://github.com/neapsix/wezterm").main
-    config.colors = theme.colors()
+      -- Theme (neapsix / Rosé Pine)
+      local theme = wezterm.plugin.require("https://github.com/neapsix/wezterm").main
+      config.colors = theme.colors()
 
-    config.window_background_opacity = 1
-    config.text_background_opacity = 1
+      config.window_background_opacity = 1
+      config.text_background_opacity = 1
 
-    config.keys = {
-      {
-        key = "F11",
-        action = wezterm.action.ToggleFullScreen,
-      },
-    }
+      config.keys = {
+        {
+          key = "F11",
+          action = wezterm.action.ToggleFullScreen,
+        },
+      }
 
-    return config
+      return config
   '';
 
   zellijConfig = pkgs.writeText "config.kdl" ''
@@ -86,24 +86,6 @@ in
     wezterm
     zellij
     fishPlugins.tide
-  ];
-
-  # Fonts used in your custom wezterm.lua
-  fonts.packages = with pkgs; [
-    nerd-fonts.jetbrains-mono
-    fira-code
-    #symbola
-    terminus_font
-    font-awesome
-    material-icons
-    maple-mono.NF
-    nerd-fonts.im-writing
-    nerd-fonts.blex-mono
-    noto-fonts
-    noto-fonts-color-emoji
-    noto-fonts-cjk-sans
-    noto-fonts-cjk-serif
-    noto-fonts-monochrome-emoji
   ];
 
   # Create user config files from the Nix store ONLY if they do not exist ('C')
