@@ -16,7 +16,6 @@
       init.defaultBranch = "main";
       push.autoSetupRemote = true; # Automatically sets upstream on first 'git push'
       pull.rebase = true;
-      credential.helper = "libsecret";
     };
   };
 

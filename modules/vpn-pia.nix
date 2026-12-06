@@ -61,7 +61,5 @@ in
   environment.systemPackages = with pkgs; [
     pia-ks
     libnotify
-    gnome-extension-manager
-    gnomeExtensions.executor
   ];
 }
