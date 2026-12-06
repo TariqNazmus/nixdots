@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   imports = [
@@ -85,6 +90,8 @@
       gnomeExtensions.appindicator
       btop
       typstEnv
+      f3
+      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.f3-gui
       tree-sitter # for nvim cli
       tinymist
       zathura
