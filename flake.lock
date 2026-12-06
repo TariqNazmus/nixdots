@@ -1,21 +1,5 @@
 {
   "nodes": {
-    "f3-gui": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1776335581,
-        "narHash": "sha256-dZMtvZzKV47wPH3VEP2AQ1ZBcAuZFac57bBqYFk81f8=",
-        "owner": "dantavares",
-        "repo": "f3-gui",
-        "rev": "c798faf4795f5c489f9110a1b15136e74af814e3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "dantavares",
-        "repo": "f3-gui",
-        "type": "github"
-      }
-    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -106,7 +90,6 @@
     },
     "root": {
       "inputs": {
-        "f3-gui": "f3-gui",
         "flake-parts": "flake-parts",
         "nixpkgs": "nixpkgs",
         "pia": "pia"

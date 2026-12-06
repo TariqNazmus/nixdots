@@ -14,7 +14,6 @@
     ../../modules/desktop/gnome
     ../../modules/dev
     ../../modules/services/vpn-pia.nix
-    ../../modules/f3.nix # TEMP:
   ];
 
   networking.hostName = "quasar";
