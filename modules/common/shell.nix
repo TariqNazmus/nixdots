@@ -38,6 +38,8 @@ in
 
   environment.systemPackages = with pkgs; [
     btop
+    tree
+    wget
     bottom
     eza
     fzf

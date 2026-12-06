@@ -9,7 +9,7 @@
   # Enable all redistributable firmware (Z790 Wi-Fi 6E, Bluetooth, Audio, 2.5GbE LAN)
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.intel.updateMicrocode = true;
-
+  hardware.nvidia-container-toolkit.enable = true;
   # Enable onboard Z790 Bluetooth 5.3 for GNOME Quick Settings
   hardware.bluetooth = {
     enable = true;

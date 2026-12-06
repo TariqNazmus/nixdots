@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  inputs,
+  pkgs,
+  ...
+}:
 
 let
   # Declarative Kill Switch & GNOME Desktop Notification helper
@@ -38,6 +43,7 @@ let
   '';
 in
 {
+  imports = [ inputs.pia.nixosModules.default ];
   services.pia = {
     enable = true;
     protocol = "wireguard";

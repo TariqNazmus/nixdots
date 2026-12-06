@@ -26,6 +26,7 @@
     unzip # Required by Mason to extract packages
     wget # Required by Mason/Lazy for fetching archives
     curl
+    tree-sitter
     ripgrep # Required by Telescope live_grep
     fd # Required by Telescope find_files
     nodejs # Required by many LSPs (e.g., ts_ls, pyright, copilot)

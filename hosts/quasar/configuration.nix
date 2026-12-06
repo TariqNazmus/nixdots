@@ -19,30 +19,6 @@
   # Networking
   networking.hostName = "quasar";
 
-  environment.systemPackages =
-    let
-      typstEnv = pkgs.typst.withPackages (
-        ps: with ps; [
-          cetz
-          polylux
-        ]
-      );
-    in
-    with pkgs;
-    [
-      tree
-      rustc
-      cargo
-      wget
-
-      btop
-      typstEnv
-      f3
-      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.f3-gui
-      tree-sitter # for nvim cli
-      tinymist
-    ];
-
   # qt = {
   #   # NOTE: for gnome only
   #   enable = true;
