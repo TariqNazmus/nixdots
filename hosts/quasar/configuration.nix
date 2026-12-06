@@ -8,6 +8,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./storage.nix
   ];
 
   # Bootloader & Kernel
@@ -17,21 +18,6 @@
   # Networking
   networking.hostName = "quasar";
   networking.networkmanager.enable = true;
-
-  # Timezone & Locale
-  time.timeZone = "Asia/Dhaka";
-  i18n.defaultLocale = "en_US.UTF-8";
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_US.UTF-8";
-    LC_IDENTIFICATION = "en_US.UTF-8";
-    LC_MEASUREMENT = "en_US.UTF-8";
-    LC_MONETARY = "en_US.UTF-8";
-    LC_NAME = "en_US.UTF-8";
-    LC_NUMERIC = "en_US.UTF-8";
-    LC_PAPER = "en_US.UTF-8";
-    LC_TELEPHONE = "en_US.UTF-8";
-    LC_TIME = "en_US.UTF-8";
-  };
 
   # GNOME Desktop & X11/Wayland
   services.xserver.enable = true;
@@ -53,17 +39,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-  };
-
-  # User Account
-  users.users."sadat" = {
-    isNormalUser = true;
-    description = "Sadat";
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-    ];
-    packages = with pkgs; [ ];
   };
 
   # Programs & System Packages

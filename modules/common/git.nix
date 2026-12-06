@@ -21,7 +21,7 @@
   };
 
   environment.systemPackages = with pkgs; [
-    gh      # GitHub CLI for browser authentication and repo creation
+    gh # GitHub CLI for browser authentication and repo creation
     lazygit # Fast terminal UI for Git
   ];
 }
