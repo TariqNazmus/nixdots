@@ -1,4 +1,5 @@
 { ... }:
+
 {
   flake.templates = {
     python = {
@@ -7,7 +8,7 @@
     };
     web = {
       path = ./web;
-      description = "Node 22 + pnpm + bun + TypeScript environment";
+      description = "Node 26 + pnpm + bun + TypeScript + Biome environment";
     };
   };
 }

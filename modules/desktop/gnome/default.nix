@@ -1,14 +1,16 @@
 { pkgs, ... }:
 
 {
-  services.xserver = {
-    enable = true;
+  services = {
+    xserver = {
+      enable = true;
+      xkb = {
+        layout = "us";
+        variant = "";
+      };
+    };
     displayManager.gdm.enable = true;
     desktopManager.gnome.enable = true;
-    xkb = {
-      layout = "us";
-      variant = "";
-    };
   };
 
   environment.systemPackages = with pkgs; [
