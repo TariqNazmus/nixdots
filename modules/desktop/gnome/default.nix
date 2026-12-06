@@ -16,4 +16,12 @@
     gnomeExtensions.appindicator
     gnomeExtensions.executor
   ];
+
+  #Optional: force Qt apps (e.g. qBittorrent) to match GNOME Adwaita Dark
+  # qt = {
+  #   # NOTE: for gnome only
+  #   enable = true;
+  #   platformTheme = "gnome";
+  #   style = "adwaita-dark"; # or "adwaita" for light mode
+  # };
 }

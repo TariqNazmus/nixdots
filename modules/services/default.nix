@@ -1,7 +1,0 @@
-{ ... }:
-
-{
-  imports = [
-    ./vpn-pia.nix
-  ];
-}
