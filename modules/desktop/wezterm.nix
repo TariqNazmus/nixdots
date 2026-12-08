@@ -13,18 +13,50 @@ let
     config.default_prog = { "zellij", "options", "--default-shell", "fish" }
 
     -- Font & UI settings
-    config.font_size = 13.5
+    config.font_size = 13
     config.enable_tab_bar = false
     config.font = wezterm.font_with_fallback({
       "JetBrainsMono Nerd Font",
-      "Fira Code",
-      "JetBrains Mono",
       "Symbols Nerd Font Mono",
     })
 
-    -- Theme (neapsix / Rosé Pine)
-    local theme = wezterm.plugin.require("https://github.com/neapsix/wezterm").main
-    config.colors = theme.colors()
+    -- Custom color scheme based on Rosé Pine Moon (Gogh) raw values
+    config.color_schemes = {
+      ["Rose Pine Moon Custom"] = {
+        foreground = "#e0def4",
+        background = "#232136",
+
+        cursor_bg = "#47FF9C",
+        cursor_border = "#47FF9C",
+        cursor_fg = "#232136",
+
+        selection_bg = "#56526e",
+        selection_fg = "#e0def4",
+
+        ansi = {
+          "#6e6a86", -- black (lifted from #393552 for readable dark text)
+          "#eb6f92", -- red (love)
+          "#3e8fb0", -- green (pine)
+          "#f6c177", -- yellow (gold)
+          "#9ccfd8", -- blue (foam)
+          "#c4a7e7", -- magenta (iris)
+          "#ea9a97", -- cyan (rose)
+          "#e0def4", -- white (text)
+        },
+
+        brights = {
+          "#908caa", -- bright black (lifted to Subtle for Fish/Neovim shadow text)
+          "#eb6f92", -- bright red
+          "#3e8fb0", -- bright green
+          "#f6c177", -- bright yellow
+          "#9ccfd8", -- bright blue
+          "#c4a7e7", -- bright magenta
+          "#ea9a97", -- bright cyan
+          "#e0def4", -- bright white
+        },
+      },
+    }
+    config.color_scheme = "Rose Pine Moon Custom"
 
     config.window_background_opacity = 1
     config.text_background_opacity = 1
