@@ -77,3 +77,17 @@ GNOME stability rule. Keep modules/desktop/gnome/ untouched and known-good so ex
 
 Flakes ignore untracked files. Always git add any new .nix file before running nh os test or nh os switch.
 ```
+
+## Shell Shortcuts (`modules/common/shell.nix`)
+
+| Shortcut | Type  | Expands To                                                                             | Purpose                               |
+| :------- | :---- | :------------------------------------------------------------------------------------- | :------------------------------------ |
+| `ls`     | Alias | `eza -l --icons --git --group-directories-first --time-style=long-iso`                 | Detailed list with icons & Git status |
+| `la`     | Alias | `eza -la --icons --git --group-directories-first --time-style=long-iso`                | Detailed list including dotfiles      |
+| `lt`     | Alias | `eza --tree --level=2 --icons`                                                         | Project tree view (2 levels deep)     |
+| `lsize`  | Alias | `eza -l --icons --sort=size --reverse --group-directories-first --time-style=long-iso` | Largest files at the top              |
+| `l`      | Alias | `eza --grid --icons --group-directories-first`                                         | Compact grid view                     |
+| `lg`     | Abbr  | `lazygit`                                                                              | Git TUI (expands inline)              |
+| `ld`     | Abbr  | `lazydocker`                                                                           | Docker TUI (expands inline)           |
+
+> Quick check in Fish anytime: run `alias` or `abbr --show`.

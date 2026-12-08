@@ -10,7 +10,17 @@ in
   programs.fish = {
     enable = true;
     shellAliases = {
-      codetopo-visualizer = "nix run path:/home/sadat/Projects/codetopo-tools-flake --";
+      # Drop-in eza replacements
+      ls = "eza -l --icons --git --group-directories-first --time-style=long-iso";
+      la = "eza -la --icons --git --group-directories-first --time-style=long-iso";
+      lt = "eza --tree --level=2 --icons";
+      lsize = "eza -l --icons --sort=size --reverse --group-directories-first --time-style=long-iso";
+      l = "eza --grid --icons --group-directories-first";
+    };
+    # Expand inline on Space/Enter
+    shellAbbrs = {
+      lg = "lazygit";
+      ld = "lazydocker";
     };
     # Auto-bootstrap Tide if unconfigured and keep devShell indicators active
     interactiveShellInit = ''
