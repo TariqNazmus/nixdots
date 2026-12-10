@@ -55,7 +55,6 @@ in
     fzf
     git
     lazygit
-    lazydocker
     ncdu
     ripgrep
     zellij
