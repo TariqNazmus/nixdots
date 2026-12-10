@@ -41,7 +41,13 @@ in
         set -U tide_right_prompt_items $desired_right
         set -U _tide_right_items $desired_right
       end
+      function fish_greeting
+        if not set -q IN_NIX_SHELL; and test "$COLUMNS" -ge 80 -a "$LINES" -ge 20
+          fastfetch
+        end
+      end
     '';
+
   };
 
   users.users.sadat.shell = pkgs.fish;
