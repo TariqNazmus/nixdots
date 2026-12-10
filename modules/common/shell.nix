@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   zellijConfig = pkgs.writeText "config.kdl" ''
@@ -53,7 +58,7 @@ in
   users.users.sadat.shell = pkgs.fish;
 
   environment.systemPackages = with pkgs; [
-    btop
+    (if lib.elem "nvidia" config.services.xserver.videoDrivers then btop-cuda else btop)
     tree
     wget
     bottom
