@@ -15,6 +15,7 @@
 
   environment.systemPackages = with pkgs; [
     gnome-extension-manager
+    gnomeExtensions.tiling-shell
     gnomeExtensions.appindicator
     gnomeExtensions.executor
   ];
