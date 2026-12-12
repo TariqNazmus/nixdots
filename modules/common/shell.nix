@@ -7,141 +7,183 @@
 
 let
   zellijConfig = pkgs.writeText "config.kdl" ''
-    theme "midnight-quasar"
-    default_layout "default"   // Tabs on top, keybinding hints at the bottom
-    simplified_ui false        // Keep powerline arrows
+    theme "catppuccin-mocha-dark" // Catppuccin Mocha with dark unselected pills
+    default_layout "default"      // Tabs on top, keybinding hints at the bottom
+    simplified_ui false           // Keep powerline arrows
     pane_frames false
     show_startup_tips false
     copy_on_select true
 
     themes {
-      midnight-quasar {
+      catppuccin-mocha-dark {
         text_unselected {
-          base 197 195 220     // #c5c3dc soft text
-          background 26 24 40  // #1a1828 deep bar background
-          emphasis_0 223 155 154 // #df9b9a dusty rose
-          emphasis_1 136 191 208 // #88bfd0 calm foam
-          emphasis_2 126 179 166 // #7eb3a6 muted sage
-          emphasis_3 183 158 224 // #b79ee0 velvet iris
+          base 205 214 244        // Text (#cdd6f4)
+          background 24 24 37     // Mantle (#181825) bar fill
+          emphasis_0 250 179 135  // Peach
+          emphasis_1 137 220 235  // Sky
+          emphasis_2 166 227 161  // Green
+          emphasis_3 245 194 231  // Pink
         }
         text_selected {
-          base 214 212 235     // #d6d4eb
-          background 40 37 58  // #28253a
-          emphasis_0 223 155 154
-          emphasis_1 136 191 208
-          emphasis_2 126 179 166
-          emphasis_3 183 158 224
+          base 205 214 244
+          background 69 71 90     // Surface1 (#45475a)
+          emphasis_0 250 179 135
+          emphasis_1 137 220 235
+          emphasis_2 166 227 161
+          emphasis_3 245 194 231
         }
         ribbon_selected {
-          base 17 16 26        // #11101a dark text on active tab
-          background 136 191 208 // #88bfd0 calm foam active tab fill
-          emphasis_0 224 108 136 // #e06c88
-          emphasis_1 232 184 120 // #e8b878
-          emphasis_2 183 158 224 // #b79ee0
-          emphasis_3 74 143 170  // #4a8faa
+          base 24 24 37           // Dark text on active tab
+          background 166 227 161  // Mocha Green active tab
+          emphasis_0 243 139 168  // Red
+          emphasis_1 250 179 135  // Peach
+          emphasis_2 245 194 231  // Pink
+          emphasis_3 137 180 250  // Blue
         }
         ribbon_unselected {
-          base 197 195 220     // #c5c3dc soft text on '+' and inactive tabs
-          background 40 37 58  // #28253a dark slate pills (replaces glaring white)
-          emphasis_0 223 155 154 // #df9b9a dusty rose shortcut keys (g, p, t, ...)
-          emphasis_1 214 212 235
-          emphasis_2 136 191 208
-          emphasis_3 183 158 224
+          base 205 214 244        // Soft text on '+' and inactive tabs
+          background 49 50 68     // Surface0 (#313244) replaces glaring white
+          emphasis_0 243 139 168  // Mocha Red shortcut keys (g, p, t, ...)
+          emphasis_1 205 214 244
+          emphasis_2 137 180 250
+          emphasis_3 245 194 231
         }
         table_title {
-          base 136 191 208
+          base 166 227 161
           background 0
-          emphasis_0 223 155 154
-          emphasis_1 136 191 208
-          emphasis_2 126 179 166
-          emphasis_3 183 158 224
+          emphasis_0 250 179 135
+          emphasis_1 137 220 235
+          emphasis_2 166 227 161
+          emphasis_3 245 194 231
         }
         table_cell_selected {
-          base 214 212 235
-          background 56 52 80  // #383450
-          emphasis_0 223 155 154
-          emphasis_1 136 191 208
-          emphasis_2 126 179 166
-          emphasis_3 183 158 224
+          base 205 214 244
+          background 69 71 90
+          emphasis_0 250 179 135
+          emphasis_1 137 220 235
+          emphasis_2 166 227 161
+          emphasis_3 245 194 231
         }
         table_cell_unselected {
-          base 197 195 220
-          background 26 24 40
-          emphasis_0 223 155 154
-          emphasis_1 136 191 208
-          emphasis_2 126 179 166
-          emphasis_3 183 158 224
+          base 205 214 244
+          background 24 24 37
+          emphasis_0 250 179 135
+          emphasis_1 137 220 235
+          emphasis_2 166 227 161
+          emphasis_3 245 194 231
         }
         list_selected {
-          base 214 212 235
-          background 56 52 80
-          emphasis_0 223 155 154
-          emphasis_1 136 191 208
-          emphasis_2 126 179 166
-          emphasis_3 183 158 224
+          base 205 214 244
+          background 69 71 90
+          emphasis_0 250 179 135
+          emphasis_1 137 220 235
+          emphasis_2 166 227 161
+          emphasis_3 245 194 231
         }
         list_unselected {
-          base 197 195 220
-          background 26 24 40
-          emphasis_0 223 155 154
-          emphasis_1 136 191 208
-          emphasis_2 126 179 166
-          emphasis_3 183 158 224
+          base 205 214 244
+          background 24 24 37
+          emphasis_0 250 179 135
+          emphasis_1 137 220 235
+          emphasis_2 166 227 161
+          emphasis_3 245 194 231
         }
         frame_selected {
-          base 136 191 208
+          base 166 227 161
           background 0
-          emphasis_0 223 155 154
-          emphasis_1 136 191 208
-          emphasis_2 183 158 224
+          emphasis_0 250 179 135
+          emphasis_1 137 220 235
+          emphasis_2 245 194 231
           emphasis_3 0
         }
         frame_highlight {
-          base 183 158 224
+          base 250 179 135
           background 0
-          emphasis_0 223 155 154
-          emphasis_1 183 158 224
-          emphasis_2 183 158 224
-          emphasis_3 183 158 224
+          emphasis_0 245 194 231
+          emphasis_1 250 179 135
+          emphasis_2 250 179 135
+          emphasis_3 250 179 135
         }
         frame_unselected {
-          base 106 103 133     // #6a6785 muted inactive frame
+          base 88 91 112          // Surface2 (#585b70)
           background 0
-          emphasis_0 223 155 154
-          emphasis_1 136 191 208
-          emphasis_2 126 179 166
+          emphasis_0 250 179 135
+          emphasis_1 137 220 235
+          emphasis_2 166 227 161
           emphasis_3 0
         }
         exit_code_success {
-          base 126 179 166
+          base 166 227 161
           background 0
-          emphasis_0 136 191 208
-          emphasis_1 26 24 40
-          emphasis_2 183 158 224
-          emphasis_3 74 143 170
+          emphasis_0 137 220 235
+          emphasis_1 24 24 37
+          emphasis_2 245 194 231
+          emphasis_3 137 180 250
         }
         exit_code_error {
-          base 224 108 136
+          base 243 139 168
           background 0
-          emphasis_0 232 184 120
+          emphasis_0 249 226 175
           emphasis_1 0
           emphasis_2 0
           emphasis_3 0
         }
         multiplayer_user_colors {
-          player_1 183 158 224
-          player_2 136 191 208
-          player_3 126 179 166
-          player_4 232 184 120
-          player_5 223 155 154
-          player_6 74 143 170
-          player_7 224 108 136
-          player_8 106 103 133
-          player_9 197 195 220
-          player_10 214 212 235
+          player_1 245 194 231
+          player_2 137 180 250
+          player_3 166 227 161
+          player_4 249 226 175
+          player_5 250 179 135
+          player_6 148 226 213
+          player_7 243 139 168
+          player_8 203 166 247
+          player_9 137 220 235
+          player_10 180 190 254
         }
       }
     }
+  '';
+  processComposeTheme = pkgs.writeText "theme.yaml" ''
+    style:
+      name: Custom Style
+      body:
+        fgColor: "#c5c3dc"
+        bgColor: "default"           # Inherit WezTerm #11101a background
+        secondaryTextColor: "#88bfd0"
+        tertiaryTextColor: "#b79ee0"
+        borderColor: "#403d52"
+      stat_table:
+        keyFgColor: "#e8b878"
+        valueFgColor: "#c5c3dc"
+        logoColor: "#e06c88"
+      proc_table:
+        fgColor: "#c5c3dc"
+        fgWarning: "#e8b878"
+        fgPending: "#6a6785"
+        fgCompleted: "#7eb3a6"
+        fgError: "#e06c88"
+        headerFgColor: "#88bfd0"
+      help:
+        fgColor: "#908caa"
+        keyColor: "#e8b878"
+        hlColor: "#88bfd0"
+        categoryFgColor: "#b79ee0"
+      dialog:
+        fgColor: "#e0def4"           # Crisp light text inside Ctrl+C quit modal
+        bgColor: "#1a1828"           # Dark surface (replaces glaring ANSI blue)
+        contrastBgColor: "#28253a"
+        attentionBgColor: "#28253a"  # Dark warning dialog fill
+        buttonFgColor: "#11101a"
+        buttonBgColor: "#88bfd0"
+        buttonFocusFgColor: "#11101a"
+        buttonFocusBgColor: "#e8b878"
+        labelFgColor: "#e8b878"
+        fieldFgColor: "#e0def4"
+        fieldBgColor: "#28253a"
+  '';
+
+  processComposeSettings = pkgs.writeText "settings.yaml" ''
+    theme: Custom Style
   '';
 in
 {
@@ -180,8 +222,8 @@ in
         set -U _tide_right_items $desired_right
       end
       function fish_greeting
-        # Redirecting stdin stops fastfetch from issuing interactive terminal escape queries
-        if not set -q IN_NIX_SHELL; and test "$COLUMNS" -ge 92 -a "$LINES" -ge 24
+        # Keep </dev/null to block terminal escape-reply leaks; 80x20 fits default panes
+        if not set -q IN_NIX_SHELL; and test "$COLUMNS" -ge 80 -a "$LINES" -ge 20
           fastfetch </dev/null
         end
       end
@@ -210,5 +252,8 @@ in
   systemd.tmpfiles.rules = [
     "d /home/sadat/.config/zellij 0755 sadat users -"
     "L+ /home/sadat/.config/zellij/config.kdl - - - - ${zellijConfig}"
+    "d /home/sadat/.config/process-compose 0755 sadat users -"
+    "L+ /home/sadat/.config/process-compose/theme.yaml - - - - ${processComposeTheme}"
+    "L+ /home/sadat/.config/process-compose/settings.yaml - - - - ${processComposeSettings}"
   ];
 }

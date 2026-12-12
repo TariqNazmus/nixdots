@@ -61,6 +61,9 @@ let
     config.adjust_window_size_when_changing_font_size = false
     config.enable_wayland = false -- Fix GNOME + NVIDIA window sizing, moving, and fullscreen bugs
 
+    config.initial_cols = 115 -- Fits full fastfetch HUD without truncating long GPU/CPU rows
+    config.initial_rows = 30
+
     config.window_background_opacity = 1
     config.text_background_opacity = 1
 
