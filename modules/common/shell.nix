@@ -221,6 +221,12 @@ in
         set -U tide_right_prompt_items $desired_right
         set -U _tide_right_items $desired_right
       end
+      # Append compact clock to the right prompt without disturbing existing items
+      if not contains time $tide_right_prompt_items
+        set -g tide_right_prompt_items $tide_right_prompt_items time
+      end
+      set -g tide_time_format '󰅐 %H:%M'   # Small clock icon + 24h time (use '󰅐 %I:%M %p' for 12h)
+      set -g tide_time_color 6a6785       # Muted lavender matching your MidnightQuasar palette
       function fish_greeting
         # Keep </dev/null to block terminal escape-reply leaks; 80x20 fits default panes
         if not set -q IN_NIX_SHELL; and test "$COLUMNS" -ge 80 -a "$LINES" -ge 20
