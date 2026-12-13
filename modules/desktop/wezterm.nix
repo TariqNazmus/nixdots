@@ -14,6 +14,7 @@ let
     config.font = wezterm.font_with_fallback({
       "JetBrainsMono Nerd Font",
       "Symbols Nerd Font Mono",
+      "DejaVu Sans Mono",
     })
     -- Midnight-indigo canvas with softened whites and muted Rose/Iris/Foam accents
     config.color_schemes = {

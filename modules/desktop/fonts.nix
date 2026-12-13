@@ -8,6 +8,8 @@
     packages = with pkgs; [
       nerd-fonts.jetbrains-mono
       nerd-fonts.symbols-only
+      dejavu_fonts
+      material-symbols
       noto-fonts
       noto-fonts-color-emoji
       noto-fonts-cjk-sans
