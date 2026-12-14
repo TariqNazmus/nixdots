@@ -1,9 +1,10 @@
 { ... }:
 
 {
-  # Compressed in-RAM swap (useful on PC, laptop, and Raspberry Pi)
+  # Compressed in-RAM swap (fleet default for laptop, Raspberry Pi, and VPS)
   zramSwap = {
     enable = true;
+    algorithm = "zstd";
     memoryPercent = 50;
   };
 }
