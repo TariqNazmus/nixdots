@@ -8,7 +8,8 @@
     # Add the PIA flake input, locking it to nixpkgs
     pia.url = "github:mrehanabbasi/pia.nix";
     pia.inputs.nixpkgs.follows = "nixpkgs";
-
+    # NOTE: only for modules/dev/antigravity.nix until nixpkgs moves to 26.11+
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
   };
 
   outputs =

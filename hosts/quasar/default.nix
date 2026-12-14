@@ -13,6 +13,7 @@
     ../../modules/desktop
     ../../modules/desktop/gnome
     ../../modules/dev
+    ../../modules/dev/antigravity.nix
     ../../modules/services/vpn-pia.nix
   ];
 
