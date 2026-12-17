@@ -8,6 +8,7 @@
     ./bootloader.nix
     ./drivers.nix
     ./rgb.nix
+    ./audio.nix
 
     # Opt-in shared modules (modules/common is wired by mkHost)
     ../../modules/desktop
