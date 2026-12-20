@@ -1,5 +1,28 @@
 {
   "nodes": {
+    "chibitoss": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797754393,
+        "narHash": "sha256-Frt7Wumnssf8EG+eHq80ClbkjlsPhPFBoNARbQVKX5k=",
+        "ref": "refs/heads/main",
+        "rev": "d80c6d15fbf8e9f3ff7c201295659173e2f3da1e",
+        "revCount": 4,
+        "type": "git",
+        "url": "file:///home/sadat/Projects/ChibiToss"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///home/sadat/Projects/ChibiToss"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -106,6 +129,7 @@
     },
     "root": {
       "inputs": {
+        "chibitoss": "chibitoss",
         "flake-parts": "flake-parts",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
