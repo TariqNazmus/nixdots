@@ -32,5 +32,7 @@
     nodejs # Required by many LSPs (e.g., ts_ls, pyright, copilot)
     python3 # Required by Python-based plugins/Mason tools
     wl-clipboard # Enables system clipboard (+ and * registers) on GNOME Wayland
+    nixd # For NixOS
+    alejandra # For NixOS
   ];
 }

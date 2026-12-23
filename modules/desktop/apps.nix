@@ -9,6 +9,6 @@
     brave
     qbittorrent
     zathura
-    libreoffice-fresh
+    libreoffice
   ];
 }
