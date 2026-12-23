@@ -21,7 +21,7 @@ in
 {
   flake.nixosConfigurations = {
     quasar = mkHost { hostName = "quasar"; };
-    # comet  = mkHost { hostName = "comet"; };
+    comet = mkHost { hostName = "comet"; };
     # pulsar = mkHost { hostName = "pulsar"; system = "aarch64-linux"; };
     # nebula = mkHost { hostName = "nebula"; };
   };

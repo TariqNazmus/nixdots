@@ -256,9 +256,11 @@ in
 
   # Always overwrite Zellij config via Nix store symlink
   systemd.tmpfiles.rules = [
+    "d /home/sadat/.config 0755 sadat users -"
+    "d /home/sadat/.config/fish 0755 sadat users -"
     "d /home/sadat/.config/zellij 0755 sadat users -"
-    "L+ /home/sadat/.config/zellij/config.kdl - - - - ${zellijConfig}"
     "d /home/sadat/.config/process-compose 0755 sadat users -"
+    "L+ /home/sadat/.config/zellij/config.kdl - - - - ${zellijConfig}"
     "L+ /home/sadat/.config/process-compose/theme.yaml - - - - ${processComposeTheme}"
     "L+ /home/sadat/.config/process-compose/settings.yaml - - - - ${processComposeSettings}"
   ];
