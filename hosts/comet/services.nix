@@ -49,7 +49,7 @@ let
   '';
 in
 {
-  # 1. Docker with log rotation + weekly prune (protects 64G / and aging SMR HDD)
+  # 1. Docker with log rotation, weekly prune, and explicit DNS (protects 64G / and SMR HDD)
   virtualisation.docker = {
     enable = true;
     autoPrune = {
@@ -57,6 +57,10 @@ in
       dates = "weekly";
     };
     daemon.settings = {
+      dns = [
+        "1.1.1.1"
+        "8.8.8.8"
+      ];
       log-driver = "json-file";
       log-opts = {
         max-size = "10m";
@@ -66,7 +70,17 @@ in
   };
   users.users.sadat.extraGroups = [ "docker" ];
 
-  # 2. Declarative Redis (LAN-firewalled to 192.168.0.0/24; bind 0.0.0.0 avoids DHCP boot race)
+  # 2. Allow uv-managed Python & compiled wheels to run cleanly on headless NixOS
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      stdenv.cc.cc.lib
+      zlib
+      openssl
+    ];
+  };
+
+  # 3. Declarative Redis (LAN-firewalled to 192.168.0.0/24; bind 0.0.0.0 avoids DHCP boot race)
   services.redis.servers.noveltreader = {
     enable = true;
     port = 6379;
@@ -87,7 +101,38 @@ in
     };
   };
 
-  # 3. Samba (SMB) for /srv/nas — stays stopped at boot until `sudo nas-unlock` starts it
+  # 4. GluetunBox vpn-agent (loopback 127.0.0.1:18950 only)
+  systemd.services.gluetunbox-vpn-agent = {
+    description = "GluetunBox VPN Agent";
+    after = [
+      "network-online.target"
+      "docker.service"
+    ];
+    wants = [
+      "network-online.target"
+      "docker.service"
+    ];
+    wantedBy = [ "multi-user.target" ];
+    path = [ pkgs.docker ];
+
+    unitConfig = {
+      ConditionPathExists = "/home/sadat/Projects/GluetunBox/.venv/bin/vpn-agent";
+    };
+
+    serviceConfig = {
+      Type = "simple";
+      User = "sadat";
+      Group = "users";
+      WorkingDirectory = "/home/sadat/Projects/GluetunBox";
+      EnvironmentFile = "/home/sadat/Projects/GluetunBox/.env";
+      ExecStart = "/home/sadat/Projects/GluetunBox/.venv/bin/vpn-agent";
+      Restart = "on-failure";
+      RestartSec = 5;
+      KillSignal = "SIGTERM";
+    };
+  };
+
+  # 5. Samba (SMB) for /srv/nas — stays stopped at boot until `sudo nas-unlock` starts it
   services.samba = {
     enable = true;
     openFirewall = false; # Restricted to 192.168.0.0/24 below
@@ -119,13 +164,13 @@ in
   # Keep Samba off at boot since /srv/nas is manually unlocked via `sudo nas-unlock`
   systemd.services.samba-smbd.wantedBy = lib.mkForce [ ];
 
-  # 4. Persistent spool dir for Bronze overflow when quasar is asleep
+  # 6. Persistent spool dir for Bronze overflow when quasar is asleep
   systemd.tmpfiles.rules = [
     "d /var/lib/noveltreader 0755 sadat users -"
     "d /var/lib/noveltreader/bronze-spool 0755 sadat users -"
   ];
 
-  # 5. LAN-only firewall (192.168.0.0/24) for Redis, Scrapyd, GluetunBox, and Samba
+  # 7. LAN-only firewall (192.168.0.0/24) for Samba, Redis, Scrapyd, and GluetunBox pool
   networking.firewall.extraCommands = ''
     iptables -A nixos-fw -s 192.168.0.0/24 -p tcp --dport 445 -j nixos-fw-accept
     iptables -A nixos-fw -s 192.168.0.0/24 -p tcp --dport 6379 -j nixos-fw-accept
@@ -137,6 +182,7 @@ in
   environment.systemPackages = with pkgs; [
     nas-unlock
     nas-lock
+    uv
     curl
     jq
     htop

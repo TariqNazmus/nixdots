@@ -14,7 +14,10 @@
 
     # Fallback if the USB Ethernet adapter is ever replaced
     "20-wired-fallback" = {
-      matchConfig.Type = "ether";
+      matchConfig = {
+        Type = "ether";
+        Kind = "!*";
+      };
       networkConfig.DHCP = "yes";
       linkConfig.RequiredForOnline = "no";
     };
