@@ -47,6 +47,17 @@ let
 
     echo "Samba stopped, /srv/nas unmounted, and LUKS volume closed."
   '';
+
+  nt-tui = pkgs.writeShellScriptBin "nt-tui" ''
+    exec ${pkgs.process-compose}/bin/process-compose attach -U -u /run/noveltreader/pc.sock "$@"
+  '';
+
+  deployUnits = [
+    "gluetunbox-pool"
+    "gluetunbox-vpn-agent"
+    "noveltreader-scraper"
+    "redis-noveltreader"
+  ];
 in
 {
   # 1. Docker with log rotation, weekly prune, and explicit DNS (protects 64G / and SMR HDD)
@@ -70,13 +81,50 @@ in
   };
   users.users.sadat.extraGroups = [ "docker" ];
 
-  # 2. Allow uv-managed Python & compiled wheels to run cleanly on headless NixOS
+  # 2. Runtime libs for uv-managed Python wheels + Patchright/Playwright/Camoufox headless browsers
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
       stdenv.cc.cc.lib
       zlib
       openssl
+      glib
+      nss
+      nspr
+      atk
+      at-spi2-atk
+      at-spi2-core
+      cups
+      dbus
+      libdrm
+      expat
+      libxkbcommon
+      pango
+      cairo
+      alsa-lib
+      mesa
+      libgbm
+      gtk3
+      gdk-pixbuf
+      freetype
+      fontconfig
+      systemd
+      libpulseaudio
+      pciutils
+      libx11
+      libxcb
+      libxcomposite
+      libxcursor
+      libxdamage
+      libxext
+      libxfixes
+      libxi
+      libxrandr
+      libxrender
+      libxshmfence
+      libxtst
+      libxscrnsaver
+      libxxf86vm
     ];
   };
 
@@ -101,9 +149,9 @@ in
     };
   };
 
-  # 4. GluetunBox vpn-agent (loopback 127.0.0.1:18950 only)
-  systemd.services.gluetunbox-vpn-agent = {
-    description = "GluetunBox VPN Agent";
+  # 4. GluetunBox Docker VPN Pool (boot-time compose start/stop)
+  systemd.services.gluetunbox-pool = {
+    description = "GluetunBox Docker VPN Pool";
     after = [
       "network-online.target"
       "docker.service"
@@ -111,6 +159,44 @@ in
     wants = [
       "network-online.target"
       "docker.service"
+    ];
+    wantedBy = [ "multi-user.target" ];
+    path = [
+      pkgs.docker
+      pkgs.docker-compose
+      pkgs.uv
+    ];
+
+    unitConfig = {
+      ConditionPathExists = "/home/sadat/Projects/GluetunBox/.venv/bin/vpn-pool";
+    };
+
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      User = "sadat";
+      Group = "users";
+      WorkingDirectory = "/home/sadat/Projects/GluetunBox";
+      # Regenerate docker-compose.pool.yml from comet's .env before starting
+      ExecStartPre = "/home/sadat/Projects/GluetunBox/.venv/bin/vpn-pool compose -o docker-compose.pool.yml";
+      # Fast boot (no --build on every reboot)
+      ExecStart = "${pkgs.docker}/bin/docker compose -f docker-compose.pool.yml up -d --remove-orphans";
+      ExecStop = "${pkgs.docker}/bin/docker compose -f docker-compose.pool.yml down";
+    };
+  };
+
+  # 5. GluetunBox vpn-agent (loopback 127.0.0.1:18950 only)
+  systemd.services.gluetunbox-vpn-agent = {
+    description = "GluetunBox VPN Agent";
+    after = [
+      "network-online.target"
+      "docker.service"
+      "gluetunbox-pool.service"
+    ];
+    wants = [
+      "network-online.target"
+      "docker.service"
+      "gluetunbox-pool.service"
     ];
     wantedBy = [ "multi-user.target" ];
     path = [ pkgs.docker ];
@@ -132,7 +218,49 @@ in
     };
   };
 
-  # 5. Samba (SMB) for /srv/nas — stays stopped at boot until `sudo nas-unlock` starts it
+  # 6. NovelTReader headless process-compose scraper stack (attach live via `nt-tui`)
+  systemd.services.noveltreader-scraper = {
+    description = "NovelTReader Scraper Stack (process-compose headless)";
+    after = [
+      "network-online.target"
+      "redis-noveltreader.service"
+      "gluetunbox-pool.service"
+      "gluetunbox-vpn-agent.service"
+    ];
+    wants = [
+      "network-online.target"
+      "redis-noveltreader.service"
+      "gluetunbox-pool.service"
+      "gluetunbox-vpn-agent.service"
+    ];
+    wantedBy = [ "multi-user.target" ];
+    path = [
+      pkgs.uv
+      pkgs.process-compose
+      pkgs.bash
+      pkgs.coreutils
+    ];
+
+    unitConfig = {
+      ConditionPathExists = "/home/sadat/Projects/NovelTReader/process-compose.comet.yaml";
+    };
+
+    serviceConfig = {
+      Type = "simple";
+      User = "sadat";
+      Group = "users";
+      WorkingDirectory = "/home/sadat/Projects/NovelTReader";
+      RuntimeDirectory = "noveltreader";
+      RuntimeDirectoryMode = "0755";
+      ExecStart = "${pkgs.process-compose}/bin/process-compose up -f /home/sadat/Projects/NovelTReader/process-compose.comet.yaml -t=false -U -u /run/noveltreader/pc.sock";
+      Restart = "on-failure";
+      RestartSec = "5s";
+      TimeoutStopSec = "30s";
+      KillSignal = "SIGTERM";
+    };
+  };
+
+  # 7. Samba (SMB) for /srv/nas — stays stopped at boot until `sudo nas-unlock` starts it
   services.samba = {
     enable = true;
     openFirewall = false; # Restricted to 192.168.0.0/24 below
@@ -164,13 +292,13 @@ in
   # Keep Samba off at boot since /srv/nas is manually unlocked via `sudo nas-unlock`
   systemd.services.samba-smbd.wantedBy = lib.mkForce [ ];
 
-  # 6. Persistent spool dir for Bronze overflow when quasar is asleep
+  # 8. Persistent spool dir for Bronze overflow when quasar is asleep
   systemd.tmpfiles.rules = [
     "d /var/lib/noveltreader 0755 sadat users -"
     "d /var/lib/noveltreader/bronze-spool 0755 sadat users -"
   ];
 
-  # 7. LAN-only firewall (192.168.0.0/24) for Samba, Redis, Scrapyd, and GluetunBox pool
+  # 9. LAN-only firewall (192.168.0.0/24) for Samba, Redis, Scrapyd, and GluetunBox pool
   networking.firewall.extraCommands = ''
     iptables -A nixos-fw -s 192.168.0.0/24 -p tcp --dport 445 -j nixos-fw-accept
     iptables -A nixos-fw -s 192.168.0.0/24 -p tcp --dport 6379 -j nixos-fw-accept
@@ -179,10 +307,41 @@ in
     iptables -A nixos-fw -s 192.168.0.0/24 -p tcp --dport 18881:18890 -j nixos-fw-accept
   '';
 
+  # 10. Scoped NOPASSWD sudo for deploy scripts (4 units only, with or without .service suffix)
+  security.sudo.extraRules = [
+    {
+      users = [ "sadat" ];
+      commands = lib.concatMap (
+        unit:
+        lib.concatMap
+          (action: [
+            {
+              command = "/run/current-system/sw/bin/systemctl ${action} ${unit}";
+              options = [ "NOPASSWD" ];
+            }
+            {
+              command = "/run/current-system/sw/bin/systemctl ${action} ${unit}.service";
+              options = [ "NOPASSWD" ];
+            }
+          ])
+          [
+            "restart"
+            "start"
+            "stop"
+            "status"
+          ]
+      ) deployUnits;
+    }
+  ];
+
   environment.systemPackages = with pkgs; [
     nas-unlock
     nas-lock
+    nt-tui
     uv
+    process-compose
+    git
+    rsync
     curl
     jq
     htop
