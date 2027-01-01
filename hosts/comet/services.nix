@@ -239,6 +239,7 @@ in
       pkgs.process-compose
       pkgs.bash
       pkgs.coreutils
+      pkgs.xorg-server
     ];
 
     unitConfig = {
@@ -340,6 +341,7 @@ in
     nt-tui
     uv
     process-compose
+    xorg-server
     git
     rsync
     curl
